@@ -118,6 +118,7 @@ local function get_users()
             vim.schedule(function()
                 vim.notify("Failed to resolve repository: " .. out.stderr, vim.log.levels.ERROR)
             end)
+            return
         end
 
         local response = vim.json.decode(assert(out.stdout))
